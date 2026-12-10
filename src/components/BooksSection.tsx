@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Bell, BookOpen, CheckCircle2, Compass, GitBranch, Maximize2, PenTool, X } from 'lucide-react';
 import { BOOKS_DATA, BookItem, BookStatus, ExcerptKey } from '../data/universeData';
+import { publicAsset } from '../utils/assetUrl';
 
 const BOOK_COVER_IMAGES: Partial<Record<string, string>> = {
-  'livre-1': '/assets/aistudio/L_e_veil_des_anormaux_Quinn_G_6c2b2626.png',
-  'livre-2': '/assets/aistudio/Le_chemin_de_l_epee_quinn_G_ed573398.png',
+  'livre-1': publicAsset('assets/aistudio/L_e_veil_des_anormaux_Quinn_G_6c2b2626.png'),
+  'livre-2': publicAsset('assets/aistudio/Le_chemin_de_l_epee_quinn_G_ed573398.png'),
 };
 
 interface BooksSectionProps {

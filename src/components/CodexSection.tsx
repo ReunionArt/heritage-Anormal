@@ -29,10 +29,11 @@ import {
   LocationItem,
   SYSTEM_LAWS,
 } from '../data/universeData';
+import { publicAsset } from '../utils/assetUrl';
 
 type CodexTab = 'personnages' | 'lieux' | 'systeme';
 
-const ANATOMY_IMAGE_URL = '/assets/aistudio/Anatomie_d_une_simulation_corrompue_ca669940.png';
+const ANATOMY_IMAGE_URL = publicAsset('assets/aistudio/Anatomie_d_une_simulation_corrompue_ca669940.png');
 
 function CharacterIcon({ iconKey }: { iconKey: CharacterItem['iconKey'] }) {
   switch (iconKey) {

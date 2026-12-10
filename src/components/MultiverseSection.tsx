@@ -17,11 +17,12 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import { publicAsset } from '../utils/assetUrl';
 
 type MultiverseFilter = 'all' | 'bd' | 'mmorpg';
 
-const MMO_CONCEPT_IMAGE = '/assets/aistudio/L_heritage_anormal_style_mmo_5e7d8c06.png';
-const MMO_CONCEPT_VIDEO = '/assets/aistudio/Animate_the_scene_as_an_actual_db3befef.mp4';
+const MMO_CONCEPT_IMAGE = publicAsset('assets/aistudio/L_heritage_anormal_style_mmo_5e7d8c06.png');
+const MMO_CONCEPT_VIDEO = publicAsset('assets/aistudio/Animate_the_scene_as_an_actual_db3befef.mp4');
 
 const MULTIVERSE_FILTERS: { id: MultiverseFilter; label: string }[] = [
   { id: 'all', label: 'Tous les formats (2)' },
@@ -40,7 +41,7 @@ interface ComicPage {
 const PROLOGUE_BD_PAGES: ComicPage[] = [
   {
     pageNumber: 1,
-    imageSrc: '/assets/bd-prologue/page-1.jpg',
+    imageSrc: publicAsset('assets/bd-prologue/page-1.jpg'),
     label: 'Couverture',
     title: 'La Fissure dans le Réel',
     caption:
@@ -48,7 +49,7 @@ const PROLOGUE_BD_PAGES: ComicPage[] = [
   },
   {
     pageNumber: 2,
-    imageSrc: '/assets/bd-prologue/page-2.jpg',
+    imageSrc: publicAsset('assets/bd-prologue/page-2.jpg'),
     label: 'Planche 1',
     title: "Aethel & L'Oiseau de Laiton",
     caption:
@@ -56,7 +57,7 @@ const PROLOGUE_BD_PAGES: ComicPage[] = [
   },
   {
     pageNumber: 3,
-    imageSrc: '/assets/bd-prologue/page-3.jpg',
+    imageSrc: publicAsset('assets/bd-prologue/page-3.jpg'),
     label: 'Planche 2',
     title: "L'Héritage du Père",
     caption:
@@ -64,7 +65,7 @@ const PROLOGUE_BD_PAGES: ComicPage[] = [
   },
   {
     pageNumber: 4,
-    imageSrc: '/assets/bd-prologue/page-4.jpg',
+    imageSrc: publicAsset('assets/bd-prologue/page-4.jpg'),
     label: 'Planche 3',
     title: "L'Étincelle",
     caption:
@@ -72,7 +73,7 @@ const PROLOGUE_BD_PAGES: ComicPage[] = [
   },
   {
     pageNumber: 5,
-    imageSrc: '/assets/bd-prologue/page-5.jpg',
+    imageSrc: publicAsset('assets/bd-prologue/page-5.jpg'),
     label: 'Planche 4',
     title: 'La Fissure & Le Départ',
     caption:
@@ -80,7 +81,7 @@ const PROLOGUE_BD_PAGES: ComicPage[] = [
   },
   {
     pageNumber: 6,
-    imageSrc: '/assets/bd-prologue/page-6.jpg',
+    imageSrc: publicAsset('assets/bd-prologue/page-6.jpg'),
     label: '4e de couverture',
     title: 'Synopsis & Crédits',
     caption:
