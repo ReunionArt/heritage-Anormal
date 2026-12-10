@@ -1,0 +1,6 @@
+{
+  "name": "L'Héritage Anormal — Univers Officiel | Quinn G.",
+  "description": "Site officiel de la saga Science-Fantasy & Grimdark L'Héritage Anormal par Quinn G. Découvrez les romans, le Codex d'Arcadia et l'expérience sonore interactive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

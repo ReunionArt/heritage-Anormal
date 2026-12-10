@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Héritage Anormal — Univers Officiel | Quinn G.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Épique/Fantasy), Space Grotesk (Moderne), JetBrains Mono (Code/HUD) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#07080c',
+                        slateDark: '#0e1118',
+                        slateCard: '#131722',
+                        cyberCyan: '#00f0ff',
+                        glitchPurple: '#8b5cf6',
+                        forgeAmber: '#d97706',
+                        forgeGold: '#f59e0b',
+                        dangerRed: '#ef4444'
+                    },
+                    fontFamily: {
+                        epic: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'cyan-glow': '0 0 20px rgba(0, 240, 255, 0.25)',
+                        'purple-glow': '0 0 25px rgba(139, 92, 246, 0.3)',
+                        'amber-glow': '0 0 20px rgba(217, 119, 6, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés & Effets Grimdark / Cyberpunk */
+        body {
+            background-color: #07080c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Grille matricielle subtile en arrière-plan */
+        .matrix-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+        }
+
+        /* Scanlines subtiles */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0) 50%,
+                rgba(0, 240, 255, 0.02) 50%,
+                rgba(0, 240, 255, 0.02)
+            );
+            background-size: 100% 4px;
+        }
+
+        /* Effet Glitch sur le titre principal */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        .glitch-text::before {
+            color: #00f0ff;
+            z-index: -1;
+            animation: glitch-anim-1 4s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            color: #8b5cf6;
+            z-index: -2;
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0%, 92%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            93% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 1px); }
+            95% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+            97% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 2px); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0%, 90%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            91% { clip-path: inset(10% 0 70% 0); transform: translate(3px, -2px); }
+            94% { clip-path: inset(75% 0 5% 0); transform: translate(-3px, 1px); }
+            98% { clip-path: inset(30% 0 30% 0); transform: translate(2px, 1px); }
+        }
+
+        /* Mode Code Source / Matrice activé */
+        body.matrix-mode .matrix-annotation {
+            display: block !important;
+            animation: fadeIn 0.3s ease-out;
+        }
+        body.matrix-mode .fantasy-label {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        body.matrix-mode .matrix-border {
+            border-color: rgba(0, 240, 255, 0.6) !important;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Barres de l'égaliseur audio */
+        .eq-bar {
+            transition: height 0.15s ease;
+        }
+        .eq-playing .eq-bar {
+            animation: eqPulse 0.8s infinite ease-in-out alternate;
+        }
+        .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+        .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+        .eq-playing .eq-bar:nth-child(6) { animation-delay: 0.15s; }
+
+        @keyframes eqPulse {
+            0% { height: 15%; }
+            100% { height: 95%; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased matrix-grid selection:bg-cyberCyan selection:text-void">
+
+    <!-- ==================== NAVIGATION FIXE ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-void/85 backdrop-blur-md border-b border-slate-800/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo / Identité -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-slateCard border border-cyberCyan/40 flex items-center justify-center shadow-cyan-glow group-hover:border-cyberCyan transition">
+                        <!-- Icône Cube Noir / Matrice SVG -->
+                        <svg class="w-5 h-5 text-cyberCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                            <line x1="12" y1="22" x2="12" y2="12"></line>
+                            <polyline points="21 7 12 12 3 7"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-epic font-bold text-base sm:text-lg tracking-wider text-white block leading-none">L'HÉRITAGE ANORMAL</span>
+                        <span class="font-mono text-[10px] text-cyberCyan tracking-widest uppercase">SYS.ARCADIA // QUINN G.</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#accueil" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyberCyan hover:bg-slate-800/50 transition">Accueil</a>
+                    <a href="#romans" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyberCyan hover:bg-slate-800/50 transition">Les Romans</a>
+                    <a href="#codex" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyberCyan hover:bg-slate-800/50 transition">Codex & Personnages</a>
+                    <a href="#musique" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyberCyan hover:bg-slate-800/50 transition">Expérience Sonore</a>
+                    <a href="#auteur" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyberCyan hover:bg-slate-800/50 transition">L'Auteur</a>
+                </nav>
+
+                <!-- Bouton VIP & Menu Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openVipModal()" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-cyberCyan/20 to-glitchPurple/20 border border-cyberCyan/60 hover:border-cyberCyan text-cyberCyan font-mono text-xs font-semibold tracking-wider uppercase shadow-cyan-glow hover:bg-cyberCyan hover:text-void transition cursor-pointer">
+                        <i class="fa-solid fa-terminal mr-1.5"></i>Liste VIP
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slateDark border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#accueil" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyberCyan">Accueil</a>
+            <a href="#romans" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyberCyan">Les Romans</a>
+            <a href="#univers" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyberCyan">Codex & Personnages</a>
+            <a href="#musique" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyberCyan">Expérience Sonore (OST)</a>
+            <a href="#auteur" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyberCyan">L'Auteur & Contact</a>
+        </div>
+    </header>
+
+    <main>
+    <!-- ==================== 1. SECTION HERO / ACCUEIL ==================== -->
+    <section id="accueil" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden scanlines">
+        <!-- Halos d'ambiance arrière-plan -->
+        <div class="absolute top-20 left-1/4 w-72 h-72 bg-glitchPurple/15 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-cyberCyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Colonne Gauche : Titre & Accroche -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badge Distinction & Genre -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-slateCard/90 border border-forgeAmber/40 text-forgeGold text-xs font-mono mb-6 shadow-amber-glow">
+                        <i class="fa-solid fa-trophy text-forgeGold"></i>
+                        <span>Grand Prix Geekali de l'Imaginaire 2025</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-cyberCyan">Science-Fantasy / Grimdark / LitRPG</span>
+                    </div>
+
+                    <!-- Titre Principal avec Glitch -->
+                    <h1 class="font-epic font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08] mb-6">
+                        <span class="glitch-text" data-text="L'HÉRITAGE">L'HÉRITAGE</span><br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberCyan via-white to-glitchPurple">ANORMAL</span>
+                    </h1>
+
+                    <!-- Sous-titre accroche -->
+                    <p class="text-lg sm:text-xl md:text-2xl text-slate-300 font-light leading-relaxed mb-4 max-w-2xl mx-auto lg:mx-0">
+                        « Et si la magie n'était qu'un bug, et la nature une prison virtuelle à l'agonie ? »
+                    </p>
+
+                    <!-- Annotation cachée qui apparaît en Mode Code Source -->
+                    <div class="hidden matrix-annotation font-mono text-xs text-cyberCyan bg-cyberCyan/10 border border-cyberCyan/30 rounded-lg p-3 mb-6 text-left">
+                        <span class="text-glitchPurple font-bold">[KERNEL_OVERRIDE]</span> Simulation Arcadia v4.09 corrompue. Entités détectées : AYDEN_01 (Force Cinétique), ARTHUR_02 (Anomalie Cognitive Omega). Protocole de purge actif.
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                        Suivez <strong class="text-slate-200">Ayden</strong> et <strong class="text-slate-200">Arthur</strong>, deux frères arrachés à la boue d'Aethel et projetés au cœur d'Arcadia. Sans dieux ni sorts féeriques, il ne leur reste que l'acier, la thermodynamique et le piratage pour survivre.
+                    </p>
+
+                    <!-- Boutons d'Action (CTA) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <button onclick="openExcerptModal('tome1')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cyberCyan text-void font-bold text-sm tracking-wide hover:bg-cyan-300 transition shadow-cyan-glow flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Lire le Prologue (Extrait)</span>
+                        </button>
+                        <a href="#codex" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slateCard border border-slate-700 hover:border-glitchPurple text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-microchip text-glitchPurple"></i>
+                            <span>Explorer le Codex</span>
+                        </a>
+                        <button onclick="openVipModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-forgeAmber/15 border border-forgeAmber/50 hover:bg-forgeAmber/25 text-forgeGold font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Rejoindre la Liste VIP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Widget HUD Serveur d'Arcadia (Basculable Illusion / Code Source) -->
+                <div class="lg:col-span-5">
+                    <div class="matrix-border rounded-2xl bg-slateDark/90 border border-slate-800 p-5 sm:p-6 shadow-2xl backdrop-blur-sm relative overflow-hidden">
+                        <!-- Barre supérieure HUD -->
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="font-mono text-xs text-slate-300 uppercase tracking-wider">Moniteur Réalité // Arcadia</span>
+                            </div>
+                            <span id="hudStatusBadge" class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-forgeAmber/20 text-forgeGold border border-forgeAmber/40">
+                                PERCEPTION : ILLUSION
+                            </span>
+                        </div>
+
+                        <!-- Bascule Interactive Mode Illusion vs Mode Code Source -->
+                        <div class="bg-void/80 p-3 rounded-xl border border-slate-800 mb-5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-semibold text-white">Filtre de Perception</p>
+                                    <p class="text-[11px] text-slate-400">Activez le regard d'Arthur pour révéler le code</p>
+                                </div>
+                                <button id="matrixToggleBtn" onclick="toggleMatrixMode()" class="px-3.5 py-2 rounded-lg font-mono text-xs font-bold bg-slateCard border border-cyberCyan/50 text-cyberCyan hover:bg-cyberCyan hover:text-void transition cursor-pointer flex items-center gap-2 shrink-0">
+                                    <i class="fa-solid fa-eye"></i>
+                                    <span id="matrixToggleText">Mode Code Source</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Données télémétriques de l'univers -->
+                        <div class="space-y-3.5 font-mono text-xs">
+                            <div class="p-3 rounded-xl bg-slateCard/70 border border-slate-800/80">
+                                <div class="flex justify-between text-slate-400 mb-1">
+                                    <span>INTÉGRITÉ DU SERVEUR NEXUS</span>
+                                    <span class="text-dangerRed font-bold">34.2% [CRITIQUE]</span>
+                                </div>
+                                <div class="w-full h-2 bg-void rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-dangerRed via-forgeAmber to-cyberCyan w-[34%]"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-slateCard/70 border border-slate-800/80">
+                                    <span class="text-[10px] text-slate-500 block">LOI DOMINANTE</span>
+                                    <span id="hudLawValue" class="text-forgeGold font-semibold mt-0.5 block">Arcanes & Mana</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slateCard/70 border border-slate-800/80">
+                                    <span class="text-[10px] text-slate-500 block">MENACE ACTIVE</span>
+                                    <span id="hudThreatValue" class="text-glitchPurple font-semibold mt-0.5 block">Inquisition / Vaelen</span>
+                                </div>
+                            </div>
+
+                            <!-- Flux console en direct -->
+                            <div class="p-3 rounded-xl bg-void border border-slate-800/90 text-[11px] text-slate-400 space-y-1">
+                                <div class="text-cyberCyan">&gt; Artefact détecté : Cube_Noir_Aethel.bin</div>
+                                <div>&gt; Anomalie #01 : Ayden [Épée : L'Anomalie]</div>
+                                <div>&gt; Anomalie #02 : Arthur [Corruption : 41%]</div>
+                                <div class="text-amber-400 animate-pulse">&gt; En attente d'accès lecteur..._</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. SECTION LES ROMANS ==================== -->
+    <section id="romans" class="py-20 bg-slateDark/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- En-tête de section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="font-mono text-xs text-cyberCyan uppercase tracking-widest block mb-2">// ARCHIVES LITTÉRAIRES</span>
+                    <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white">La Saga <span class="text-forgeGold">L'Héritage Anormal</span></h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                        Une épopée en quatre actes où la Dark Fantasy brutale se fissure pour laisser apparaître les rouages d'une simulation en perdition.
+                    </p>
+                </div>
+
+                <!-- Filtres Interactifs -->
+                <div class="flex flex-wrap gap-2" id="bookFilters">
+                    <button onclick="filterBooks('all')" data-filter="all" class="book-filter-btn active px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-cyberCyan text-void transition cursor-pointer">
+                        Tous (4)
+                    </button>
+                    <button onclick="filterBooks('termine')" data-filter="termine" class="book-filter-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer">
+                        Terminé / Prêt
+                    </button>
+                    <button onclick="filterBooks('encours')" data-filter="encours" class="book-filter-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer">
+                        En cours
+                    </button>
+                    <button onclick="filterBooks('projet')" data-filter="projet" class="book-filter-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer">
+                        En projet
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille des 4 Tomes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="booksGrid">
+                
+                <!-- LIVRE I -->
+                <article data-status="termine" class="book-card matrix-border rounded-2xl bg-slateCard border border-slate-800 overflow-hidden flex flex-col sm:flex-row hover:border-cyberCyan/60 transition group">
+                    <!-- Couverture artistique SVG/CSS générée -->
+                    <div class="sm:w-48 md:w-52 shrink-0 bg-gradient-to-br from-[#0c1424] via-[#131b2e] to-[#1e1035] p-5 flex flex-col justify-between relative overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 min-h-[240px]">
+                        <div class="absolute inset-0 opacity-20 matrix-grid"></div>
+                        <!-- Illustration vectorielle Cube & Épée -->
+                        <svg class="w-24 h-24 mx-auto my-auto text-cyberCyan/80 group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,12 85,32 85,72 50,92 15,72 15,32" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.08)"/>
+                            <line x1="50" y1="52" x2="50" y2="92" stroke="#00f0ff" stroke-width="1.5"/>
+                            <polyline points="85,32 50,52 15,32" stroke="#00f0ff" stroke-width="1.5"/>
+                            <path d="M35 78 L68 22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M58 26 L72 34" stroke="#f59e0b" stroke-width="2.5"/>
+                            <circle cx="50" cy="52" r="5" fill="#8b5cf6"/>
+                        </svg>
+                        <div class="relative z-10 text-center">
+                            <span class="font-mono text-[10px] tracking-widest text-cyberCyan uppercase block">LIVRE I</span>
+                            <span class="font-epic font-bold text-sm text-white leading-tight block mt-1">L'Éveil des Anormaux</span>
+                            <span class="font-mono text-[9px] text-slate-400 block mt-2">QUINN G.</span>
+                        </div>
+                    </div>
+
+                    <!-- Détails du Tome 1 -->
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">
+                                    <i class="fa-solid fa-check-circle mr-1"></i>Terminé / Exemplaires Auteur
+                                </span>
+                                <span class="font-mono text-xs text-slate-400">~74 000 mots</span>
+                            </div>
+
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">Livre I : L'Éveil des Anormaux</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Dans le village boueux d'Aethel, Ayden (18 ans) et son frère Arthur (17 ans) déclenchent par accident un mystérieux Cube noir. Aspirés à travers une Fissure, ils atterrissent en Arcadia : un monde brutal où la magie cache une simulation informatique défaillante.
+                            </p>
+
+                            <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void/80 border border-cyberCyan/30 rounded p-2 mb-4">
+                                [LOG_01] Point d'entrée : Grange d'Aethel. Découverte du choc osmotique et forge de l'Anomalie avec Thorgrim.
+                            </div>
+
+                            <!-- Tropes -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Fraternité</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Survie Grimdark</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Hack & Thermodynamique</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Sans Romance</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-3 border-t border-slate-800/80">
+                            <button onclick="openExcerptModal('tome1')" class="flex-1 py-2.5 px-4 rounded-xl bg-cyberCyan/15 hover:bg-cyberCyan text-cyberCyan hover:text-void border border-cyberCyan/50 font-mono text-xs font-bold transition cursor-pointer text-center">
+                                <i class="fa-solid fa-book-open mr-1.5"></i>Lire le Prologue
+                            </button>
+                            <button onclick="openVipModal()" class="py-2.5 px-3.5 rounded-xl bg-void hover:bg-slate-800 text-forgeGold border border-forgeAmber/40 font-mono text-xs transition cursor-pointer" title="Être alerté de la sortie">
+                                <i class="fa-solid fa-bell"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- LIVRE II -->
+                <article data-status="termine" class="book-card matrix-border rounded-2xl bg-slateCard border border-slate-800 overflow-hidden flex flex-col sm:flex-row hover:border-forgeAmber/60 transition group">
+                    <!-- Couverture artistique SVG/CSS générée -->
+                    <div class="sm:w-48 md:w-52 shrink-0 bg-gradient-to-br from-[#1c1208] via-[#1b1524] to-[#0d121d] p-5 flex flex-col justify-between relative overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 min-h-[240px]">
+                        <div class="absolute inset-0 opacity-20 matrix-grid"></div>
+                        <svg class="w-24 h-24 mx-auto my-auto text-forgeGold group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="34" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+                            <path d="M50 14 L54 68 L50 76 L46 68 Z" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="2"/>
+                            <line x1="34" y1="68" x2="66" y2="68" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="50" y1="76" x2="50" y2="88" stroke="#f59e0b" stroke-width="3"/>
+                        </svg>
+                        <div class="relative z-10 text-center">
+                            <span class="font-mono text-[10px] tracking-widest text-forgeGold uppercase block">LIVRE II</span>
+                            <span class="font-epic font-bold text-sm text-white leading-tight block mt-1">Le Chemin de l'Épée</span>
+                            <span class="font-mono text-[9px] text-slate-400 block mt-2">QUINN G.</span>
+                        </div>
+                    </div>
+
+                    <!-- Détails du Tome 2 -->
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-amber-500/15 text-forgeGold border border-amber-500/40">
+                                    <i class="fa-solid fa-pen-nib mr-1"></i>Terminé / Révision
+                                </span>
+                                <span class="font-mono text-xs text-slate-400">Manuscrit complet</span>
+                            </div>
+
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">Livre II : Le Chemin de l'Épée</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Alors que le système vacille et que l'extinction d'Arcadia menace, Ayden et Arthur doivent affronter les conséquences de leur éveil, l'ombre de l'Académie et les sentinelles implacables de la Matrice.
+                            </p>
+
+                            <div class="hidden matrix-annotation font-mono text-[11px] text-forgeGold bg-void/80 border border-amber-500/30 rounded p-2 mb-4">
+                                [LOG_02] Escalade des protocoles correctifs. Surveillance accrue par l'entité VAELEN.
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Académie & Arcanes</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Sentinelles</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Maîtrise Martiale</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-3 border-t border-slate-800/80">
+                            <button onclick="openExcerptModal('tome2')" class="flex-1 py-2.5 px-4 rounded-xl bg-forgeAmber/15 hover:bg-forgeAmber text-forgeGold hover:text-void border border-forgeAmber/50 font-mono text-xs font-bold transition cursor-pointer text-center">
+                                <i class="fa-solid fa-book-open mr-1.5"></i>Lire le Prologue
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- LIVRE III -->
+                <article data-status="encours" class="book-card matrix-border rounded-2xl bg-slateCard border border-slate-800 overflow-hidden flex flex-col sm:flex-row hover:border-glitchPurple/60 transition group">
+                    <div class="sm:w-48 md:w-52 shrink-0 bg-gradient-to-br from-[#190d29] via-[#260d1c] to-[#0a0f1c] p-5 flex flex-col justify-between relative overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 min-h-[240px]">
+                        <div class="absolute inset-0 opacity-20 matrix-grid"></div>
+                        <svg class="w-24 h-24 mx-auto my-auto text-glitchPurple group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="32" stroke="#8b5cf6" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="20" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <circle cx="50" cy="50" r="8" fill="#00f0ff" class="animate-pulse"/>
+                            <line x1="10" y1="50" x2="30" y2="50" stroke="#00f0ff" stroke-width="1.5"/>
+                            <line x1="70" y1="50" x2="90" y2="50" stroke="#00f0ff" stroke-width="1.5"/>
+                        </svg>
+                        <div class="relative z-10 text-center">
+                            <span class="font-mono text-[10px] tracking-widest text-glitchPurple uppercase block">LIVRE III</span>
+                            <span class="font-epic font-bold text-sm text-white leading-tight block mt-1">Le Cœur de l'Anomalie</span>
+                            <span class="font-mono text-[9px] text-slate-400 block mt-2">QUINN G.</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-purple-500/15 text-glitchPurple border border-purple-500/40">
+                                    <i class="fa-solid fa-code-branch mr-1"></i>En cours d'écriture
+                                </span>
+                                <span class="font-mono text-xs text-slate-400">Acte III</span>
+                            </div>
+
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">Livre III : Le Cœur de l'Anomalie</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Au plus près du Nexus et des secrets enfouis des Créateurs, la frontière entre chair et algorithme s'effondre. Combien d'humanité reste-t-il lorsque le code réécrit jusqu'aux souvenirs ?
+                            </p>
+
+                            <div class="hidden matrix-annotation font-mono text-[11px] text-glitchPurple bg-void/80 border border-purple-500/30 rounded p-2 mb-4">
+                                [LOG_03] Accès noyau Nexus imminent. Instabilité critique de la mémoire vive d'Arcadia.
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Noyau du Nexus</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Origine des Créateurs</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Mutation</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80">
+                            <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-1.5">
+                                <span>Compilation du manuscrit</span>
+                                <span class="text-glitchPurple">En progression</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-void rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-glitchPurple to-cyberCyan w-[55%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- LIVRE IV -->
+                <article data-status="projet" class="book-card matrix-border rounded-2xl bg-slateCard border border-slate-800 overflow-hidden flex flex-col sm:flex-row hover:border-slate-600 transition group">
+                    <div class="sm:w-48 md:w-52 shrink-0 bg-gradient-to-br from-[#141416] via-[#1f1315] to-[#090a0f] p-5 flex flex-col justify-between relative overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 min-h-[240px]">
+                        <div class="absolute inset-0 opacity-20 matrix-grid"></div>
+                        <svg class="w-24 h-24 mx-auto my-auto text-slate-400 group-hover:scale-105 transition duration-500" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,15 82,78 18,78" stroke="#94a3b8" stroke-width="1.5" fill="rgba(148,163,184,0.06)"/>
+                            <line x1="28" y1="60" x2="72" y2="60" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <circle cx="50" cy="44" r="4" fill="#f59e0b"/>
+                        </svg>
+                        <div class="relative z-10 text-center">
+                            <span class="font-mono text-[10px] tracking-widest text-slate-400 uppercase block">LIVRE IV</span>
+                            <span class="font-epic font-bold text-sm text-white leading-tight block mt-1">La Terre de Cendres</span>
+                            <span class="font-mono text-[9px] text-slate-500 block mt-2">QUINN G.</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                                    <i class="fa-solid fa-compass-drafting mr-1"></i>En projet / Architecture
+                                </span>
+                                <span class="font-mono text-xs text-slate-500">Climax Final</span>
+                            </div>
+
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">Livre IV : La Terre de Cendres</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                L'ultime confrontation pour réécrire les règles d'un monde en ruines. Lorsque le grand reboot menace d'effacer chaque âme d'Arcadia, quel prix faudra-t-il payer pour bâtir un monde réel ?
+                            </p>
+
+                            <div class="hidden matrix-annotation font-mono text-[11px] text-slate-300 bg-void/80 border border-slate-700 rounded p-2 mb-4">
+                                [LOG_04] Protocole REBOOT_ALL en attente. Dernière ligne de défense des Anormaux.
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Grand Reboot</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Rédemption & Sacrifice</span>
+                                <span class="px-2 py-0.5 rounded bg-void text-slate-400 font-mono text-[10px] border border-slate-800">Nouveau Monde</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                            <span class="font-mono text-xs text-slate-500">Bible narrative structurée</span>
+                            <button onclick="openVipModal()" class="font-mono text-xs text-cyberCyan hover:underline cursor-pointer">
+                                Suivre l'avancée &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SECTION UNIVERS / CODEX ==================== -->
+    <section id="univers" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- En-tête Codex -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-mono text-xs text-glitchPurple uppercase tracking-widest block mb-2">// BASE DE DONNÉES ARCADIA</span>
+                <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white">Le Codex de <span class="text-cyberCyan">l'Anomalie</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">
+                    Explorez les dossiers des protagonistes, les lieux clés de la simulation et les lois physiques qui régissent la magie piratée.
+                </p>
+
+                <!-- Onglets internes du Codex -->
+                <div class="inline-flex p-1.5 rounded-xl bg-slateCard border border-slate-800 mt-8 gap-1 flex-wrap justify-center">
+                    <button onclick="switchCodexTab('personnages')" id="tab-personnages" class="codex-tab-btn px-4 sm:px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-cyberCyan text-void transition cursor-pointer">
+                        <i class="fa-solid fa-users mr-1.5"></i>Personnages (5)
+                    </button>
+                    <button onclick="switchCodexTab('lieux')" id="tab-lieux" class="codex-tab-btn px-4 sm:px-5 py-2.5 rounded-lg font-mono text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                        <i class="fa-solid fa-map-location-dot mr-1.5"></i>Lieux & Artefacts
+                    </button>
+                    <button onclick="switchCodexTab('systeme')" id="tab-systeme" class="codex-tab-btn px-4 sm:px-5 py-2.5 rounded-lg font-mono text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                        <i class="fa-solid fa-code mr-1.5"></i>Lois du Code (Système)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ONGLET 1 : PERSONNAGES -->
+            <div id="codex-personnages" class="codex-panel">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Liste sélecteur de personnages (Gauche) -->
+                    <div class="lg:col-span-5 space-y-3" id="characterList">
+                        <!-- Généré dynamiquement par JS -->
+                    </div>
+
+                    <!-- Dossier détaillé du personnage sélectionné (Droite) -->
+                    <div class="lg:col-span-7">
+                        <div id="characterDetailCard" class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                            <!-- Contenu injecté dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ONGLET 2 : LIEUX & ARTEFACTS -->
+            <div id="codex-lieux" class="codex-panel hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Lieu 1 -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6 hover:border-forgeAmber/50 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-forgeAmber/15 border border-forgeAmber/40 flex items-center justify-center text-forgeGold">
+                                <i class="fa-solid fa-house-chimney-crack"></i>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400 px-2 py-1 rounded bg-void">SECTEUR 00 // ORIGINE</span>
+                        </div>
+                        <h3 class="font-epic text-lg font-bold text-white mb-2">La Grange d'Aethel</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Un village misérable et boueux battu par des pluies glaciales. C'est dans cet atelier saturé de graisse et de limaille de fer qu'Ayden et Arthur vivent sans horizon, jusqu'au soir où tout bascule.
+                        </p>
+                        <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void p-2 rounded border border-cyberCyan/30">
+                            [NODE_AETHEL] Point d'ancrage initial avant l'ouverture de la Fissure spatiale.
+                        </div>
+                    </div>
+
+                    <!-- Artefact : Cube Noir -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6 hover:border-cyberCyan/60 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-cyberCyan/15 border border-cyberCyan/40 flex items-center justify-center text-cyberCyan">
+                                <i class="fa-solid fa-cube"></i>
+                            </span>
+                            <span class="font-mono text-[10px] text-cyberCyan px-2 py-1 rounded bg-void">ARTEFACT // CLÉ D'ACCÈS</span>
+                        </div>
+                        <h3 class="font-epic text-lg font-bold text-white mb-2">Le Cube Noir</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Seul héritage laissé par Elias, le père disparu des deux frères. Un bloc de métal sombre gravé de sillons géométriques qui, percuté par un automate de laiton, déchire le tissu de la réalité.
+                        </p>
+                        <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void p-2 rounded border border-cyberCyan/30">
+                            [KEY_HASH] Terminal physique d'authentification force-brut vers la simulation Arcadia.
+                        </div>
+                    </div>
+
+                    <!-- Lieu 3 : Porte-Croisée -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6 hover:border-forgeAmber/50 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-forgeAmber/15 border border-forgeAmber/40 flex items-center justify-center text-forgeGold">
+                                <i class="fa-solid fa-dungeon"></i>
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-400 px-2 py-1 rounded bg-void">ZONE HUB // GUILDE</span>
+                        </div>
+                        <h3 class="font-epic text-lg font-bold text-white mb-2">Porte-Croisée & La Guilde</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Cité crasseuse et impitoyable peuplée d'humains, d'elfes arrogants et de nains artisans. Ayden et Arthur y débutent tout en bas de l'échelle, méprisés sous le sobriquet de « Rats de Surface ».
+                        </p>
+                        <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void p-2 rounded border border-cyberCyan/30">
+                            [HUB_01] Gestionnaire de quêtes et contrats automatisés pour les entités locales.
+                        </div>
+                    </div>
+
+                    <!-- Lieu 4 : Hauts-Pics de Kael -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6 hover:border-glitchPurple/50 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-glitchPurple/15 border border-glitchPurple/40 flex items-center justify-center text-glitchPurple">
+                                <i class="fa-solid fa-mountain"></i>
+                            </span>
+                            <span class="font-mono text-[10px] text-glitchPurple px-2 py-1 rounded bg-void">ZONE EXTRÊME // ALTITUDE</span>
+                        </div>
+                        <h3 class="font-epic text-lg font-bold text-white mb-2">Les Hauts-Pics de Kael</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Une chaîne montagneuse glaciale balayée par des tempêtes mortelles et gardée par d'antiques golems mécaniques. Le seul passage terrestre menant au toit du monde.
+                        </p>
+                        <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void p-2 rounded border border-cyberCyan/30">
+                            [FIREWALL_PHYS] Barrière climatique générée pour empêcher l'accès au noyau serveur.
+                        </div>
+                    </div>
+
+                    <!-- Lieu 5 : Le Nexus -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6 hover:border-cyberCyan/60 transition md:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-cyberCyan/15 border border-cyberCyan/40 flex items-center justify-center text-cyberCyan">
+                                <i class="fa-solid fa-server"></i>
+                            </span>
+                            <span class="font-mono text-[10px] text-dangerRed px-2 py-1 rounded bg-void border border-dangerRed/40">ACCÈS RESTREINT // NOYAU CENTRAL</span>
+                        </div>
+                        <h3 class="font-epic text-lg font-bold text-white mb-2">Le Nexus</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Pour les habitants d'Arcadia, un sanctuaire mythique surplombant les nuages. En réalité : la salle des serveurs titanesque qui maintient l'illusion en vie — un cœur mécanique et numérique en train de s'effondrer ligne après ligne.
+                        </p>
+                        <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void p-2 rounded border border-cyberCyan/30">
+                            [ROOT_ACCESS] Mainframe principal d'Arcadia. État : Surchauffe et fragmentation des secteurs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ONGLET 3 : LOIS DU CODE (SYSTÈME) -->
+            <div id="codex-systeme" class="codex-panel hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Loi 1 -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6">
+                        <div class="font-mono text-xs text-cyberCyan mb-2">01 // LA MAGIE EST UNE INTERFACE</div>
+                        <h3 class="font-epic text-xl font-bold text-white mb-3">Incantations = Lignes de Code</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Dans Arcadia, le « mana » n'est pas une énergie divine. C'est une allocation de mémoire vive. Les mages récitent des formules préprogrammées sans comprendre qu'ils exécutent simplement des scripts anciens.
+                        </p>
+                    </div>
+
+                    <!-- Loi 2 -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6">
+                        <div class="font-mono text-xs text-forgeGold mb-2">02 // PHYSIQUE & THERMODYNAMIQUE</div>
+                        <h3 class="font-epic text-xl font-bold text-white mb-3">Pirater la Matière Brute</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Arthur exploite la chimie, l'induction et les lois physiques pour contourner les routines d'Arcadia : le sel isole les infections parasitaires et la chaleur dérègle les processus locaux.
+                        </p>
+                    </div>
+
+                    <!-- Loi 3 -->
+                    <div class="matrix-border rounded-2xl bg-slateCard border border-slate-800 p-6">
+                        <div class="font-mono text-xs text-glitchPurple mb-2">03 // COÛT DE L'ANOMALIE</div>
+                        <h3 class="font-epic text-xl font-bold text-white mb-3">Surcharge & Antivirus</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Forcer le code source épuise la chair et expose les deux frères aux agents de maintenance et programmes antivirus qui tentent de purger les entités non conformes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. EXPÉRIENCE SONORE TRANSMÉDIA (OST) ==================== -->
+    <section id="musique" class="py-20 bg-slateDark/70 border-y border-slate-800/80 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyberCyan uppercase tracking-widest block mb-2">// EXPÉRIENCE SONORE TRANSMÉDIA</span>
+                    <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white">Archives Musicales <span class="text-glitchPurple">L'Héritage Anormal</span></h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                        Chaque piste reflète une facette de l'univers : points de vue d'Ayden et d'Arthur, rébellion contre la Matrice, transmission de père à fils, chants de guerre nordiques ou ballades de hors-la-loi.
+                    </p>
+                </div>
+                <div class="font-mono text-xs text-slate-400 bg-slateCard px-3.5 py-2 rounded-lg border border-slate-800 shrink-0">
+                    <i class="fa-solid fa-wave-square text-cyberCyan mr-2"></i>9 Créations • Synthèse Audio Réactive
+                </div>
+            </div>
+
+            <!-- Filtres thématiques & de point de vue -->
+            <div class="flex flex-wrap items-center gap-2 mb-8" id="ostFilters">
+                <button onclick="filterOst('all')" data-ost-filter="all" class="ost-filter-btn px-3.5 py-2 rounded-lg font-mono text-xs font-bold bg-cyberCyan text-void transition cursor-pointer">
+                    Toutes les pistes (9)
+                </button>
+                <button onclick="filterOst('freres')" data-ost-filter="freres" class="ost-filter-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer">
+                    Ayden & Arthur / Arcadie
+                </button>
+                <button onclick="filterOst('rebellion')" data-ost-filter="rebellion" class="ost-filter-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer">
+                    Faille, Code & Rébellion
+                </button>
+                <button onclick="filterOst('auteur')" data-ost-filter="auteur" class="ost-filter-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer">
+                    Voix de l'Auteur & Transmission
+                </button>
+            </div>
+
+            <!-- Console Lecteur Audio Style Jeu Vidéo -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Lecteur Principal (Gauche - 5 cols) -->
+                <div class="lg:col-span-5">
+                    <div class="matrix-border rounded-2xl bg-gradient-to-b from-slateCard to-void border border-slate-800 p-6 shadow-2xl lg:sticky lg:top-24">
+                        <!-- Pochette Dynamique & Égaliseur -->
+                        <div class="relative rounded-xl bg-void border border-slate-800 p-6 mb-5 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-cyberCyan/10 via-transparent to-glitchPurple/15"></div>
+                            
+                            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-6">
+                                <span id="playerTrackNum" class="font-mono text-xs text-cyberCyan bg-cyberCyan/10 px-2.5 py-1 rounded border border-cyberCyan/30">PISTE 01 / 09</span>
+                                <span id="playerTrackStyle" class="font-mono text-[11px] text-forgeGold">Science-Fantasy / Grimdark</span>
+                            </div>
+
+                            <!-- Visualiseur Égaliseur -->
+                            <div id="equalizerBox" class="h-24 flex items-end justify-center gap-2 my-4 px-6">
+                                <div class="eq-bar w-2.5 bg-cyberCyan rounded-t" style="height: 25%"></div>
+                                <div class="eq-bar w-2.5 bg-glitchPurple rounded-t" style="height: 45%"></div>
+                                <div class="eq-bar w-2.5 bg-cyberCyan rounded-t" style="height: 70%"></div>
+                                <div class="eq-bar w-2.5 bg-forgeGold rounded-t" style="height: 35%"></div>
+                                <div class="eq-bar w-2.5 bg-glitchPurple rounded-t" style="height: 60%"></div>
+                                <div class="eq-bar w-2.5 bg-cyberCyan rounded-t" style="height: 30%"></div>
+                            </div>
+
+                            <div class="relative z-10 text-center mt-4">
+                                <h3 id="playerTitle" class="font-epic text-xl font-bold text-white">L'Anomalie du Code</h3>
+                                <p id="playerSubtitle" class="font-mono text-xs text-slate-400 mt-1">Arcadie & La Matrice • Quinn G.</p>
+                                <span id="playerInspiration" class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-slateCard border border-slate-800 font-mono text-[10px] text-cyberCyan">
+                                    Inspiration : Orchestre Sombre & Synthwave Cyberpunk
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Barre de progression -->
+                        <div class="mb-5">
+                            <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-1.5">
+                                <span id="currentTimeLabel">00:00</span>
+                                <span id="durationLabel">03:24</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-void rounded-full overflow-hidden border border-slate-800 cursor-pointer" onclick="seekTrack(event)">
+                                <div id="progressBar" class="h-full bg-gradient-to-r from-cyberCyan to-glitchPurple w-0 transition-all duration-150"></div>
+                            </div>
+                        </div>
+
+                        <!-- Contrôles de lecture -->
+                        <div class="flex items-center justify-between gap-3 mb-6">
+                            <button onclick="prevTrack()" class="w-11 h-11 rounded-xl bg-slateCard hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center transition cursor-pointer" title="Piste précédente">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            
+                            <button id="playPauseBtn" onclick="togglePlay()" class="flex-1 h-12 rounded-xl bg-cyberCyan hover:bg-cyan-300 text-void font-bold text-sm tracking-wider uppercase shadow-cyan-glow flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i id="playPauseIcon" class="fa-solid fa-play"></i>
+                                <span id="playPauseText">Lancer l'ambiance</span>
+                            </button>
+
+                            <button onclick="nextTrack()" class="w-11 h-11 rounded-xl bg-slateCard hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center transition cursor-pointer" title="Piste suivante">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+
+                        <!-- Contrôle du volume -->
+                        <div class="flex items-center gap-3 bg-void/70 px-3.5 py-2.5 rounded-xl border border-slate-800 mb-5">
+                            <i class="fa-solid fa-volume-high text-slate-400 text-xs"></i>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="65" oninput="updateVolume(this.value)" class="w-full accent-cyberCyan cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                            <span id="volumeLabel" class="font-mono text-[11px] text-slate-400 w-8 text-right">65%</span>
+                        </div>
+
+                        <!-- Paroles / Contexte narratif synchronisé -->
+                        <div class="p-4 rounded-xl bg-void border border-slate-800/90 space-y-2">
+                            <span class="font-mono text-[10px] text-glitchPurple uppercase tracking-wider block">
+                                <i class="fa-solid fa-quote-left mr-1"></i>Paroles Clés & Contexte Narratif
+                            </span>
+                            <p id="playerLyrics" class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                                « La magie n'est qu'un bug, le mana n'est qu'un code ! Sous les forêts de givre, la matrice implose. »
+                            </p>
+                            <p id="playerContext" class="text-xs text-slate-400 leading-relaxed pt-2 border-t border-slate-800/80">
+                                L'hymne fondateur de l'univers : de la déchirure du ciel à Aethel jusqu'à l'ascension vers le Nexus, où Ayden encaisse et Arthur pirate le code.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlist complète des 9 créations (Droite - 7 cols) -->
+                <div class="lg:col-span-7 space-y-3" id="playlistContainer">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECTION L'AUTEUR & CONTACT ==================== -->
+    <section id="auteur" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="matrix-border rounded-3xl bg-slateCard/90 border border-slate-800 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-forgeAmber/10 rounded-full blur-[100px] pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <!-- Portrait Stylisé Auteur -->
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl bg-gradient-to-br from-slateDark via-slate-900 to-void border-2 border-cyberCyan/50 p-1 shadow-cyan-glow mb-5 relative">
+                            <div class="w-full h-full rounded-xl bg-void flex flex-col items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20 matrix-grid"></div>
+                                <i class="fa-solid fa-feather-pointed text-4xl text-forgeGold mb-2"></i>
+                                <span class="font-epic font-bold text-lg text-white tracking-wider">QUINN G.</span>
+                                <span class="font-mono text-[10px] text-cyberCyan mt-1">974 • LA RÉUNION</span>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forgeAmber/15 border border-forgeAmber/40 text-forgeGold font-mono text-xs">
+                            <i class="fa-solid fa-award"></i>
+                            <span>Lauréat Geekali 2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Biographie & Liens -->
+                    <div class="lg:col-span-8">
+                        <span class="font-mono text-xs text-cyberCyan uppercase tracking-widest block mb-2">// ARCHITECTE DE L'UNIVERS</span>
+                        <h2 class="font-epic text-3xl sm:text-4xl font-bold text-white mb-4">Quinn G. <span class="text-slate-400 font-sans text-xl font-normal">(Quentin Goujon)</span></h2>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Romancier réunionnais né en 1988 et établi sur l'île de La Réunion (974), Quentin Goujon explore les frontières invisibles entre l'humain et la machine. Bercé par les récits et légendes de son île, la culture vidéoludique et les littératures de l'imaginaire, il conçoit <strong class="text-white">L'Héritage Anormal</strong> comme une œuvre totale mêlant romans, musique et narration visuelle.
+                        </p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                            Lauréat du <strong class="text-forgeGold">Grand Prix Geekali de l'Imaginaire 2025</strong>, il s'attache à déconstruire les codes classiques de la fantasy à travers des épopées fraternelles viscérales, où la survie et l'esprit critique sont les seules armes face aux algorithmes imposés.
+                        </p>
+
+                        <!-- Liens Réseaux Sociaux -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-8">
+                            <a href="https://www.instagram.com/quinn_.g/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-void border border-slate-800 hover:border-pink-500 text-slate-300 hover:text-white font-mono text-xs transition">
+                                <i class="fa-brands fa-instagram text-pink-500 text-base"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://www.tiktok.com/@quinn_.g" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-void border border-slate-800 hover:border-cyberCyan text-slate-300 hover:text-white font-mono text-xs transition">
+                                <i class="fa-brands fa-tiktok text-cyberCyan text-base"></i>
+                                <span>TikTok</span>
+                            </a>
+                            <a href="https://www.threads.net/@quinn_.g" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-void border border-slate-800 hover:border-white text-slate-300 hover:text-white font-mono text-xs transition">
+                                <i class="fa-brands fa-threads text-white text-base"></i>
+                                <span>Threads</span>
+                            </a>
+                            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-void border border-slate-800 hover:border-red-500 text-slate-300 hover:text-white font-mono text-xs transition">
+                                <i class="fa-brands fa-youtube text-red-500 text-base"></i>
+                                <span>YouTube</span>
+                            </a>
+                            <a href="https://linktr.ee/Quinn.G" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-void border border-slate-800 hover:border-emerald-400 text-slate-300 hover:text-white font-mono text-xs transition">
+                                <i class="fa-solid fa-link text-emerald-400 text-base"></i>
+                                <span>Linktree</span>
+                            </a>
+                        </div>
+
+                        <!-- Boutons Contact & Liste VIP -->
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="openVipModal()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyberCyan to-blue-500 text-void font-bold text-sm shadow-cyan-glow hover:opacity-95 transition cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                                <span>Rejoindre la Liste d'Attente VIP (Précommandes)</span>
+                            </button>
+                            <a href="mailto:goujonquentin@gmail.com" class="px-6 py-3.5 rounded-xl bg-void border border-slate-700 hover:border-forgeGold text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-forgeGold"></i>
+                                <span>Contacter l'Auteur / Presse</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-void border-t border-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-epic font-bold text-sm text-white">L'HÉRITAGE ANORMAL</span>
+                <span class="text-slate-600">|</span>
+                <span class="font-mono text-xs text-slate-400">© 2025-2026 Quinn G. (Quentin Goujon) — Tous droits réservés.</span>
+            </div>
+            <div class="font-mono text-xs text-slate-500">
+                SYS.STATUS : <span class="text-cyberCyan">ANOMALIE_ACTIVE</span> • Saint-Denis, La Réunion
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALE 1 : LECTURE D'EXTRAITS ==================== -->
+    <div id="excerptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/90 backdrop-blur-md">
+        <div class="bg-slateDark border border-cyberCyan/40 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-cyan-glow overflow-hidden">
+            <!-- Header Modale -->
+            <div class="px-6 py-4 bg-slateCard border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <span id="excerptBadge" class="font-mono text-[10px] text-cyberCyan uppercase tracking-widest block">EXTRAIT OFFICIEL</span>
+                    <h3 id="excerptTitle" class="font-epic text-lg sm:text-xl font-bold text-white">Prologue : La Fissure dans le Réel</h3>
+                </div>
+                <button onclick="closeExcerptModal()" class="w-9 h-9 rounded-lg bg-void text-slate-400 hover:text-white flex items-center justify-center border border-slate-800 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Corps de lecture -->
+            <div id="excerptContent" class="p-6 sm:p-8 overflow-y-auto space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+                <!-- Texte injecté dynamiquement -->
+            </div>
+
+            <!-- Footer Modale -->
+            <div class="px-6 py-4 bg-slateCard border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="font-mono text-xs text-slate-400">Envie de lire la suite dès la sortie ?</span>
+                <button onclick="closeExcerptModal(); openVipModal();" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyberCyan text-void font-bold text-xs uppercase tracking-wider hover:bg-cyan-300 transition cursor-pointer">
+                    Rejoindre la Liste VIP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE 2 : INSCRIPTION LISTE VIP ==================== -->
+    <div id="vipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/90 backdrop-blur-md">
+        <div class="bg-slateDark border border-glitchPurple/50 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-purple-glow relative">
+            <button onclick="closeVipModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-void text-slate-400 hover:text-white flex items-center justify-center border border-slate-800 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-xl bg-glitchPurple/20 border border-glitchPurple/50 flex items-center justify-center text-glitchPurple mb-4">
+                <i class="fa-solid fa-user-secret text-xl"></i>
+            </div>
+
+            <span class="font-mono text-xs text-cyberCyan uppercase tracking-wider">PROTOCOLE D'ACCÈS ANTICIPÉ</span>
+            <h3 class="font-epic text-2xl font-bold text-white mt-1 mb-2">Rejoignez les Anormaux</h3>
+            <p class="text-sm text-slate-400 mb-6">
+                Inscrivez-vous sur la liste VIP pour recevoir les chapitres inédits en avant-première et être averti dès l'ouverture des précommandes du <strong class="text-slate-200">Livre I : L'Éveil des Anormaux</strong>.
+            </p>
+
+            <form id="vipForm" onsubmit="handleVipSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="vipName" class="block font-mono text-xs text-slate-300 mb-1.5">Identifiant / Prénom</label>
+                    <input type="text" id="vipName" required placeholder="Ex: Alex" class="w-full px-4 py-3 rounded-xl bg-void border border-slate-700 focus:border-cyberCyan focus:outline-none text-white text-sm">
+                </div>
+                <div>
+                    <label for="vipEmail" class="block font-mono text-xs text-slate-300 mb-1.5">Adresse Email</label>
+                    <input type="email" id="vipEmail" required placeholder="votre.email@exemple.com" class="w-full px-4 py-3 rounded-xl bg-void border border-slate-700 focus:border-cyberCyan focus:outline-none text-white text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyberCyan to-glitchPurple text-void font-bold text-sm uppercase tracking-wider hover:opacity-95 transition shadow-cyan-glow cursor-pointer">
+                    Valider l'Accès au Nexus
+                </button>
+            </form>
+
+            <!-- Message de confirmation -->
+            <div id="vipConfirmation" class="hidden text-center py-4 space-y-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto">
+                    <i class="fa-solid fa-check text-xl"></i>
+                </div>
+                <h4 class="font-epic text-lg font-bold text-white">Connexion Établie !</h4>
+                <p id="vipConfirmText" class="text-sm text-slate-300">
+                    Bienvenue dans la meute. Votre accès prioritaire est enregistré.
+                </p>
+                <button onclick="closeVipModal()" class="mt-2 px-5 py-2 rounded-lg bg-slateCard border border-slate-700 text-xs font-mono text-cyberCyan hover:border-cyberCyan cursor-pointer">
+                    Retourner sur Arcadia
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIF ==================== -->
+    <script>
+        /* -----------------------------------------------------------
+           1. MENU MOBILE & MODE CODE SOURCE (MATRICE)
+        ----------------------------------------------------------- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        let isMatrixMode = false;
+        function toggleMatrixMode() {
+            isMatrixMode = !isMatrixMode;
+            document.body.classList.toggle('matrix-mode', isMatrixMode);
+            
+            const badge = document.getElementById('hudStatusBadge');
+            const toggleText = document.getElementById('matrixToggleText');
+            const lawVal = document.getElementById('hudLawValue');
+            const threatVal = document.getElementById('hudThreatValue');
+
+            if (isMatrixMode) {
+                badge.textContent = 'PERCEPTION : CODE SOURCE';
+                badge.className = 'font-mono text-[11px] px-2.5 py-0.5 rounded bg-cyberCyan/20 text-cyberCyan border border-cyberCyan/50';
+                toggleText.textContent = 'Mode Illusion';
+                lawVal.textContent = 'Algorithmes & Thermodynamique';
+                lawVal.className = 'text-cyberCyan font-semibold mt-0.5 block';
+                threatVal.textContent = 'Protocole Antivirus v9';
+            } else {
+                badge.textContent = 'PERCEPTION : ILLUSION';
+                badge.className = 'font-mono text-[11px] px-2.5 py-0.5 rounded bg-forgeAmber/20 text-forgeGold border border-forgeAmber/40';
+                toggleText.textContent = 'Mode Code Source';
+                lawVal.textContent = 'Arcanes & Mana';
+                lawVal.className = 'text-forgeGold font-semibold mt-0.5 block';
+                threatVal.textContent = 'Inquisition / Vaelen';
+            }
+        }
+
+        /* -----------------------------------------------------------
+           2. FILTRES DES ROMANS
+        ----------------------------------------------------------- */
+        function filterBooks(status) {
+            const buttons = document.querySelectorAll('.book-filter-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === status) {
+                    btn.className = 'book-filter-btn active px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-cyberCyan text-void transition cursor-pointer';
+                } else {
+                    btn.className = 'book-filter-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer';
+                }
+            });
+
+            const cards = document.querySelectorAll('.book-card');
+            cards.forEach(card => {
+                if (status === 'all' || card.dataset.status === status) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        /* -----------------------------------------------------------
+           3. DONNÉES & INTERACTIVITÉ DU CODEX PERSONNAGES
+        ----------------------------------------------------------- */
+        const charactersData = [
+            {
+                id: 'ayden',
+                name: 'Ayden',
+                age: '18 ans',
+                role: 'Le Bouclier • Frère Aîné',
+                weapon: "« L'Anomalie » (Épée lourde et tordue)",
+                accent: 'forgeGold',
+                borderColor: 'border-forgeAmber/50',
+                icon: 'fa-shield-halved',
+                quote: "« Elle est moche. Elle est tordue. Mais elle est à nous — et tant que je tiens debout, personne ne touchera à mon frère. »",
+                bio: "Carrure massive forgée par le labeur et la boue d'Aethel, Ayden agit par instinct de survie et loyauté viscérale envers Arthur. Là où d'autres cherchent à comprendre les lois d'Arcadia, lui encaisse les chocs et fend les obstacles avec une force cinétique brute.",
+                stats: [
+                    { label: 'Force Cinétique', value: 94, color: 'bg-forgeGold' },
+                    { label: 'Endurance & Survie', value: 96, color: 'bg-forgeGold' },
+                    { label: 'Maîtrise du Code', value: 18, color: 'bg-cyberCyan' }
+                ],
+                spoiler: "CLASSIFICATION SYSTÈME : Anomalie Physique #01. Sa résistance hors-norme aux dégâts de gel spectral et son lien avec l'épée forgée par induction perturbent les calculs d'impact du serveur."
+            },
+            {
+                id: 'arthur',
+                name: 'Arthur',
+                age: '17 ans',
+                role: "L'Analyste • Frère Cadet",
+                weapon: 'Mécanique, Chimie & Thermodynamique',
+                accent: 'cyberCyan',
+                borderColor: 'border-cyberCyan/50',
+                icon: 'fa-microchip',
+                quote: "« Ce n'est pas de la magie, Ayden... C'est du code. Et tout programme possède une faille qu'on peut exploiter. »",
+                bio: "Frêle, cerné, mais doté d'un esprit analytique hors du commun. Arthur observe le monde comme un assemblage d'engrenages et d'équations. Après un choc osmotique révélateur, il perce l'illusion d'Arcadia et apprend à pirater la matière.",
+                stats: [
+                    { label: 'Force Cinétique', value: 28, color: 'bg-forgeGold' },
+                    { label: 'Analyse & Ingénierie', value: 98, color: 'bg-cyberCyan' },
+                    { label: 'Corruption Numérique', value: 65, color: 'bg-glitchPurple' }
+                ],
+                spoiler: "CLASSIFICATION SYSTÈME : Anomalie Cognitive de Type Omega. Son bras gauche subit une réécriture progressive en code binaire bleu-violet, lui permettant d'interagir directement avec le Maillage."
+            },
+            {
+                id: 'vaelen',
+                name: 'Maître Vaelen',
+                age: 'Inconnu',
+                role: "L'Archimage • Agent Correcteur",
+                weapon: 'Scripts Arcaniques & Contrôle Spatial',
+                accent: 'glitchPurple',
+                borderColor: 'border-glitchPurple/50',
+                icon: 'fa-eye',
+                quote: "« Une erreur non corrigée finit toujours par corrompre l'ensemble de l'architecture. Vous serez effacés. »",
+                bio: "Figure austère vêtue d'une robe grise au sein de l'Académie, Vaelen traque sans relâche toute perturbation de l'ordre établi. Froid, méthodique et implacable, il considère les deux frères comme une menace existentielle pour la stabilité d'Arcadia.",
+                stats: [
+                    { label: 'Autorité Système', value: 92, color: 'bg-glitchPurple' },
+                    { label: 'Contrôle Arcanique', value: 95, color: 'bg-cyberCyan' },
+                    { label: 'Empathie', value: 5, color: 'bg-dangerRed' }
+                ],
+                spoiler: "CLASSIFICATION SYSTÈME : Sous-routine de Maintenance Supérieure. Il dispose d'accès administrateur partiels pour isoler et purger les secteurs contaminés par les Anormaux."
+            },
+            {
+                id: 'lysandra',
+                name: 'Lysandra',
+                age: 'Inconnu',
+                role: 'La Chasseuse • Programme Anti-Virus',
+                weapon: 'Dagues Jumelles & Traque Furtive',
+                accent: 'dangerRed',
+                borderColor: 'border-dangerRed/50',
+                icon: 'fa-khanda',
+                quote: "« J'ai hâte de voir combien de temps ces deux rats de surface tiendront avant que le froid ne les achève. »",
+                bio: "Prédatrice agile et redoutable opérant dans l'ombre. Envoyée sur les traces d'Ayden et Arthur jusqu'aux pentes glacées des Hauts-Pics de Kael, elle transforme chaque traque en un jeu mortel.",
+                stats: [
+                    { label: 'Vélocité & Létalité', value: 95, color: 'bg-dangerRed' },
+                    { label: 'Furtivité', value: 91, color: 'bg-glitchPurple' },
+                    { label: 'Endurance', value: 84, color: 'bg-forgeGold' }
+                ],
+                spoiler: "CLASSIFICATION SYSTÈME : Exécutable Anti-Virus Autonome. Programmée pour neutraliser les anomalies virales avant qu'elles n'atteignent le périmètre du Nexus."
+            },
+            {
+                id: 'thorgrim',
+                name: 'Thorgrim',
+                age: '142 ans',
+                role: 'Le Forgeron Nain de Porte-Croisée',
+                weapon: 'Marteau de Forge & Métallurgie',
+                accent: 'forgeGold',
+                borderColor: 'border-forgeAmber/50',
+                icon: 'fa-hammer',
+                quote: "« Le métal ne ment jamais, gamin. Si ta lame est tordue, c'est peut-être parce que ce monde l'est encore plus. »",
+                bio: "Maître artisan bourru de Porte-Croisée. Intrigué par les théories d'Arthur sur la chaleur et l'induction, il accepte de collaborer avec les deux frères pour forger une arme capable de briser les règles du système.",
+                stats: [
+                    { label: 'Maîtrise de Forge', value: 99, color: 'bg-forgeGold' },
+                    { label: 'Force Brute', value: 88, color: 'bg-forgeGold' },
+                    { label: 'Ouverture d\'esprit', value: 78, color: 'bg-cyberCyan' }
+                ],
+                spoiler: "CLASSIFICATION SYSTÈME : PNJ Artisan de Rang Maître dont les paramètres ont été débloqués grâce aux procédés métallurgiques hors-script introduits par Arthur."
+            }
+        ];
+
+        let selectedCharId = 'ayden';
+        let showCharSpoiler = false;
+
+        function renderCharacterList() {
+            const listEl = document.getElementById('characterList');
+            listEl.innerHTML = charactersData.map(char => {
+                const isSelected = char.id === selectedCharId;
+                return `
+                    <button onclick="selectCharacter('${char.id}')" class="w-full text-left p-4 rounded-xl border transition flex items-center justify-between cursor-pointer ${
+                        isSelected 
+                        ? 'bg-slateCard border-cyberCyan shadow-cyan-glow' 
+                        : 'bg-slateDark/80 border-slate-800 hover:border-slate-700'
+                    }">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-lg bg-void border ${char.borderColor} flex items-center justify-center text-${char.accent}">
+                                <i class="fa-solid ${char.icon} text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="font-epic font-bold text-base text-white">${char.name}</div>
+                                <div class="font-mono text-xs text-slate-400">${char.role}</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs ${isSelected ? 'text-cyberCyan' : 'text-slate-600'}"></i>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCharacterDetail() {
+            const char = charactersData.find(c => c.id === selectedCharId);
+            const detailEl = document.getElementById('characterDetailCard');
+
+            const statsHtml = char.stats.map(st => `
+                <div>
+                    <div class="flex justify-between font-mono text-xs mb-1">
+                        <span class="text-slate-300">${st.label}</span>
+                        <span class="text-white font-bold">${st.value}/100</span>
+                    </div>
+                    <div class="w-full h-2 bg-void rounded-full overflow-hidden border border-slate-800">
+                        <div class="h-full ${st.color} transition-all duration-500" style="width: ${st.value}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            detailEl.innerHTML = `
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5 mb-5">
+                    <div>
+                        <span class="font-mono text-xs text-cyberCyan uppercase tracking-widest">DOSSIER ENTITÉ // ${char.age}</span>
+                        <h3 class="font-epic text-2xl sm:text-3xl font-bold text-white mt-1">${char.name}</h3>
+                        <p class="font-mono text-xs text-forgeGold mt-1">${char.role}</p>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-void border border-slate-800 font-mono text-xs text-slate-300">
+                        <i class="fa-solid fa-khanda text-cyberCyan mr-1.5"></i>${char.weapon}
+                    </div>
+                </div>
+
+                <blockquote class="p-4 rounded-xl bg-void/90 border-l-2 border-cyberCyan text-sm text-slate-200 italic mb-5">
+                    ${char.quote}
+                </blockquote>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                    ${char.bio}
+                </p>
+
+                <!-- Jauges RPG / Système -->
+                <div class="space-y-3.5 mb-6 bg-void/50 p-4 rounded-xl border border-slate-800/80">
+                    <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-1">Paramètres & Attributs</div>
+                    ${statsHtml}
+                </div>
+
+                <!-- Zone Spoiler / Analyse Système -->
+                <div class="border-t border-slate-800 pt-4">
+                    <button onclick="toggleCharacterSpoiler()" class="w-full py-2.5 px-4 rounded-xl bg-glitchPurple/15 hover:bg-glitchPurple/25 border border-glitchPurple/50 text-glitchPurple font-mono text-xs font-bold flex items-center justify-between transition cursor-pointer">
+                        <span><i class="fa-solid fa-triangle-exclamation mr-2"></i>Analyse Système (Contient de légers spoilers)</span>
+                        <span>${showCharSpoiler ? 'Masquer ▲' : 'Révéler ▼'}</span>
+                    </button>
+                    <div class="${showCharSpoiler ? 'block' : 'hidden'} mt-3 p-3.5 rounded-xl bg-void border border-glitchPurple/40 font-mono text-xs text-slate-300 leading-relaxed">
+                        ${char.spoiler}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectCharacter(id) {
+            selectedCharId = id;
+            showCharSpoiler = false;
+            renderCharacterList();
+            renderCharacterDetail();
+        }
+
+        function toggleCharacterSpoiler() {
+            showCharSpoiler = !showCharSpoiler;
+            renderCharacterDetail();
+        }
+
+        function switchCodexTab(tabName) {
+            const universSection = document.getElementById('univers');
+            document.querySelectorAll('#univers .codex-tab-btn').forEach(btn => {
+                btn.className = 'codex-tab-btn px-4 sm:px-5 py-2.5 rounded-lg font-mono text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+            });
+            const activeBtn = universSection.querySelector('#tab-' + tabName);
+            if (activeBtn) {
+                activeBtn.className = 'codex-tab-btn px-4 sm:px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-cyberCyan text-void transition cursor-pointer';
+            }
+
+            universSection.querySelectorAll('.codex-panel').forEach(panel => panel.classList.add('hidden'));
+            const activePanel = universSection.querySelector('#codex-' + tabName);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+        }
+
+        /* -----------------------------------------------------------
+           4. LECTEUR AUDIO PROCÉDURAL (WEB AUDIO API) & ARCHIVES OST (9 PISTES)
+        ----------------------------------------------------------- */
+        const tracks = [
+            {
+                id: 'anomalie-du-code',
+                num: '01',
+                title: "L'Anomalie du Code",
+                subtitle: "Arcadie & La Matrice • Point de vue Fraternel",
+                style: "Science-Fantasy / Grimdark",
+                inspiration: "Orchestre Sombre & Synthwave Cyberpunk",
+                category: "rebellion",
+                duration: "03:24",
+                baseFreq: 65.41, // C2
+                chord: [130.81, 155.56, 196.00, 233.08],
+                tempo: 460,
+                pulseType: "sawtooth",
+                padType: "triangle",
+                lyrics: "« La magie n'est qu'un bug, le mana n'est qu'un code ! Sous les forêts de givre, la matrice implose. Fer et sang dans un monde d'erreurs et d'acier... »",
+                context: "Plonge au cœur d'Arcadia : un monde de rouages et de pixels où les monstres sont des bugs, le sel bloque l'infection, et Ayden protège Arthur pendant qu'il pirate le système."
+            },
+            {
+                id: 'sans-reperes',
+                num: '02',
+                title: "Sans Repères",
+                subtitle: "Point de vue d'Ayden (avec l'écho d'Arthur)",
+                style: "Grimdark / Complainte Sombre",
+                inspiration: "Ambiance Mélancolique & Récit à Deux Voix",
+                category: "freres",
+                duration: "03:18",
+                baseFreq: 58.27, // Bb1
+                chord: [116.54, 146.83, 174.61],
+                tempo: 560,
+                pulseType: "sine",
+                padType: "sawtooth",
+                lyrics: "« Je dois protéger mon frère. C'est mon seul repère en vue... La magie est un mensonge, la réalité s'efface. Il ne reste que nous deux quand la simulation casse. »",
+                context: "De la grange d'Aethel et l'oiseau de laiton jusqu'à la Guilde impitoyable : Ayden serre l'Anomalie pendant qu'Arthur subit la corruption de son bras gauche et les saignements noirs."
+            },
+            {
+                id: 'codex-anomalia',
+                num: '03',
+                title: "Codex Anomalia (O Arcana Machina)",
+                subtitle: "L'Illusion Sacrée & La Foi de l'Auteur",
+                style: "Style ERA / Chœurs Grégoriens & Électro",
+                inspiration: "Inspiré d'ERA (« Ameno »), New Age & Synthwave",
+                category: "rebellion",
+                duration: "03:45",
+                baseFreq: 55.00, // A1
+                chord: [110.00, 130.81, 164.81, 220.00],
+                tempo: 620,
+                pulseType: "triangle",
+                padType: "sine",
+                lyrics: "« O Arcana... Machina... Codex Anomalia. Ils prient des dieux qui n'existent pas, alors que derrière le sacré bat le code d'une simulation en sursis. »",
+                context: "Opposant la solennité d'un faux sacré aux basses électroniques, ce morceau incarne la dévotion de l'auteur à son univers et la révélation du code sous l'illusion divine."
+            },
+            {
+                id: 'laisse-moi-etre-la-faille',
+                num: '04',
+                title: "Laisse-moi être la faille / L'Anomalie",
+                subtitle: "Messages Cachés & Rébellion contre le Système",
+                style: "Style The Second Voice / Amapiano & Cyberpunk",
+                inspiration: "Inspiré de « Let Me Be », Log Drum & Transes",
+                category: "rebellion",
+                duration: "03:06",
+                baseFreq: 73.42, // D2
+                chord: [146.83, 174.61, 220.00, 261.63],
+                tempo: 390,
+                pulseType: "sine",
+                padType: "triangle",
+                lyrics: "« Laisse-moi être... Laisse-moi être l'anomalie ! Le mana c'est du code, le monde est factice : refusez l'algorithme qu'on a écrit pour vous et devenez la faille. »",
+                context: "Un pont direct entre la Matrice d'Arcadia et notre quotidien : refuser les cases imposées, la routine et le destin tout tracé pour réécrire sa propre trajectoire."
+            },
+            {
+                id: 'the-anomaly-returns',
+                num: '05',
+                title: "The Anomaly Returns",
+                subtitle: "Cri de Guerre Universel • Survie & Thermodynamique",
+                style: "Style Ragal Ironbull — Valhalla Calling / Dark Nordic Folk",
+                inspiration: "Percussions Tribales, Chœurs Nordiques & Chant de Guerre",
+                category: "freres",
+                duration: "03:32",
+                baseFreq: 61.74, // B1
+                chord: [123.47, 146.83, 185.00, 246.94],
+                tempo: 440,
+                pulseType: "square",
+                padType: "sawtooth",
+                lyrics: "« They call it Arcadia, a magical lie, where the pixels bleed and the shadows cry... My brother reads the code, while I take the hits and weather the gale. »",
+                context: "Version anglophone taillée pour porter la survie brute d'Ayden et Arthur face au système : ni dieux ni magie féerique, seulement l'acier, la thermodynamique et la fraternité."
+            },
+            {
+                id: 'heritage-anormal-slam',
+                num: '06',
+                title: "L'Héritage Anormal (Allez viens)",
+                subtitle: "Invitation Poétique & Envers du Décor",
+                style: "Style Félix Radu — Allez viens / Slam Poétique",
+                inspiration: "Spoken Word, Guitare Acoustique & Émotion Théâtrale",
+                category: "auteur",
+                duration: "03:28",
+                baseFreq: 69.30, // C#2
+                chord: [138.59, 164.81, 207.65, 277.18],
+                tempo: 580,
+                pulseType: "sine",
+                padType: "sine",
+                lyrics: "« Alors viens voir ce que cache l'envers du décor ! Où les sorts sont des bugs et le mana de l'or mort ! C'est L'Héritage Anormal, une épopée de fer et de sang... »",
+                context: "Une confidence intime de l'auteur qui guide l'auditeur d'Aethel jusqu'au sommet du Nexus, questionnant la frontière entre le script qu'on nous impose et la faille qu'on peut devenir."
+            },
+            {
+                id: 'se-noie-dans-la-matrice',
+                num: '07',
+                title: "Se noie dans la matrice",
+                subtitle: "Épreuve d'Arcadia, Vaelen & Lysandra",
+                style: "Style Linkin Park — The End / Nu-Metal & Alternatif",
+                inspiration: "Tension Sombre, Guitares Saturées & Rage Viscérale",
+                category: "freres",
+                duration: "03:15",
+                baseFreq: 51.91, // Ab1
+                chord: [103.83, 130.81, 155.56, 196.00],
+                tempo: 370,
+                pulseType: "sawtooth",
+                padType: "square",
+                lyrics: "« Et on se noie dans la matrice ! On n'est que des erreurs qu'on supprime... On monte vers le Nexus pour brûler leur programme et tout réinitialiser ! »",
+                context: "Traduit l'oppression et la rage d'Ayden et Arthur face aux traqueurs, à l'antivirus Lysandra et à Maître Vaelen qui cherche à formater leurs esprits."
+            },
+            {
+                id: 'anomalie-seveille-western',
+                num: '08',
+                title: "L'Anomalie s'éveille",
+                subtitle: "Cavale des Frères sur la Frontière d'Arcadia",
+                style: "Dark Country / Outlaw Western",
+                inspiration: "Guitare Résonateur, Banjo Sombre & Ballade de Hors-la-Loi",
+                category: "freres",
+                duration: "03:39",
+                baseFreq: 65.41, // C2
+                chord: [130.81, 155.56, 196.00, 220.00],
+                tempo: 510,
+                pulseType: "triangle",
+                padType: "sawtooth",
+                lyrics: "« Tire sur la gâchette ! L'Anomalie s'éveille ! Y'a pas d'or dans la mine, y'a du sang sous la veille... Deux frangins sur la piste, la machine les poursuit ! »",
+                context: "Raconte le Tome 1 : L'Éveil des Anormaux comme une épopée de hors-la-loi traqués dans la boue, la chimie et la poussière d'un Far West numérique qui s'effondre."
+            },
+            {
+                id: 'mon-amour-est-le-code',
+                num: '09',
+                title: "Mon amour est le code, vous êtes le poème",
+                subtitle: "Testament d'Encre Dédié à Ayden & Arthur",
+                style: "Style Doc Gynéco / Rap 90s Narratif",
+                inspiration: "Boom Bap 90s, Piano Jazz, Contrebasse & Flow Posé",
+                category: "auteur",
+                duration: "03:48",
+                baseFreq: 61.74, // B1
+                chord: [123.47, 155.56, 185.00, 233.08],
+                tempo: 470,
+                pulseType: "sine",
+                padType: "triangle",
+                lyrics: "« Je vous lègue une histoire, une anomalie... Ne subissez jamais le calcul du système : mon amour est le code, vous êtes le poème. »",
+                context: "Une lettre ouverte de l'auteur à ses deux fils, Ayden et Arthur, mêlant souvenirs d'Aethel, lucidité face aux écrans et espoir de rester libre face aux algorithmes."
+            }
+        ];
+
+        let currentTrackIndex = 0;
+        let currentOstFilter = 'all';
+        let isPlaying = false;
+        let audioCtx = null;
+        let synthInterval = null;
+        let progressInterval = null;
+        let currentSeconds = 0;
+        let totalDemoSeconds = 204;
+        let masterVolume = 0.65;
+
+        function parseDurationToSeconds(durStr) {
+            const parts = durStr.split(':').map(Number);
+            return (parts[0] * 60) + (parts[1] || 0);
+        }
+
+        function formatSeconds(sec) {
+            const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+            const secs = String(sec % 60).padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function filterOst(category) {
+            currentOstFilter = category;
+            document.querySelectorAll('.ost-filter-btn').forEach(btn => {
+                if (btn.dataset.ostFilter === category) {
+                    btn.className = 'ost-filter-btn px-3.5 py-2 rounded-lg font-mono text-xs font-bold bg-cyberCyan text-void transition cursor-pointer';
+                } else {
+                    btn.className = 'ost-filter-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-slateCard text-slate-300 border border-slate-700 hover:border-cyberCyan transition cursor-pointer';
+                }
+            });
+            renderPlaylist();
+        }
+
+        function renderPlaylist() {
+            const container = document.getElementById('playlistContainer');
+            const filtered = tracks
+                .map((track, idx) => ({ track, idx }))
+                .filter(({ track }) => currentOstFilter === 'all' || track.category === currentOstFilter);
+
+            container.innerHTML = filtered.map(({ track, idx }) => {
+                const active = idx === currentTrackIndex;
+                return `
+                    <div onclick="selectTrack(${idx})" class="matrix-border p-4 rounded-xl border transition cursor-pointer ${
+                        active 
+                        ? 'bg-slateCard border-cyberCyan shadow-cyan-glow' 
+                        : 'bg-slateCard/60 border-slate-800 hover:border-slate-700'
+                    }">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5 ${
+                                    active ? 'bg-cyberCyan text-void' : 'bg-void text-slate-400 border border-slate-800'
+                                }">
+                                    ${active && isPlaying ? '<i class="fa-solid fa-volume-high animate-pulse"></i>' : track.num}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-epic font-bold text-sm sm:text-base text-white">${track.title}</h4>
+                                        <span class="px-2 py-0.5 rounded bg-void border border-slate-800 font-mono text-[10px] text-forgeGold">
+                                            ${track.style}
+                                        </span>
+                                    </div>
+                                    <p class="font-mono text-xs text-cyberCyan/90 mt-1">${track.subtitle}</p>
+                                    <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${track.context}</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1.5 shrink-0">
+                                <span class="font-mono text-xs text-slate-300">${track.duration}</span>
+                                <span class="font-mono text-[10px] ${active ? 'text-cyberCyan' : 'text-slate-500'}">
+                                    ${active && isPlaying ? 'En écoute' : active ? 'Sélectionné' : 'Écouter'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="hidden matrix-annotation font-mono text-[11px] text-cyberCyan bg-void/90 border border-cyberCyan/30 rounded p-2 mt-3">
+                            [AUDIO_META] Style : ${track.inspiration} • Piste ${track.num}/09
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updatePlayerUI() {
+            const track = tracks[currentTrackIndex];
+            totalDemoSeconds = parseDurationToSeconds(track.duration);
+
+            document.getElementById('playerTrackNum').textContent = `PISTE ${track.num} / 09`;
+            document.getElementById('playerTrackStyle').textContent = track.style;
+            document.getElementById('playerTitle').textContent = track.title;
+            document.getElementById('playerSubtitle').textContent = track.subtitle;
+            document.getElementById('playerInspiration').textContent = `Référence : ${track.inspiration}`;
+            document.getElementById('durationLabel').textContent = track.duration;
+            document.getElementById('currentTimeLabel').textContent = formatSeconds(currentSeconds);
+            document.getElementById('playerLyrics').textContent = track.lyrics;
+            document.getElementById('playerContext').textContent = track.context;
+
+            const eqBox = document.getElementById('equalizerBox');
+            const playIcon = document.getElementById('playPauseIcon');
+            const playText = document.getElementById('playPauseText');
+
+            if (isPlaying) {
+                eqBox.classList.add('eq-playing');
+                playIcon.className = 'fa-solid fa-pause';
+                playText.textContent = 'Pause';
+            } else {
+                eqBox.classList.remove('eq-playing');
+                playIcon.className = 'fa-solid fa-play';
+                playText.textContent = 'Lancer l\'ambiance';
+            }
+            renderPlaylist();
+        }
+
+        // Générateur sonore procédural Web Audio API adapté à l'ambiance de chaque piste
+        function startProceduralSynth() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            stopProceduralSynth();
+            const track = tracks[currentTrackIndex];
+            const stepDurationSec = track.tempo / 1000;
+            let step = 0;
+
+            const playStep = () => {
+                if (!isPlaying || !audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                // Pulsation basse / rythme
+                const bassOsc = audioCtx.createOscillator();
+                const bassGain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                bassOsc.type = track.pulseType || 'sawtooth';
+                const ratio = step % 4 === 3 ? 1.189 : (step % 2 === 1 ? 1.0 : 1.0);
+                bassOsc.frequency.setValueAtTime(track.baseFreq * ratio, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(220 + ((step % 3) * 110), now);
+
+                bassGain.gain.setValueAtTime(0.16 * masterVolume, now);
+                bassGain.gain.exponentialRampToValueAtTime(0.001, now + stepDurationSec * 0.9);
+
+                bassOsc.connect(filter);
+                filter.connect(bassGain);
+                bassGain.connect(audioCtx.destination);
+
+                bassOsc.start(now);
+                bassOsc.stop(now + stepDurationSec);
+
+                // Harmonique / accord d'ambiance
+                const noteFreq = track.chord[step % track.chord.length] * (step % 8 >= 4 ? 1.5 : 1);
+                const padOsc = audioCtx.createOscillator();
+                const padGain = audioCtx.createGain();
+
+                padOsc.type = track.padType || 'triangle';
+                padOsc.frequency.setValueAtTime(noteFreq, now);
+
+                padGain.gain.setValueAtTime(0.075 * masterVolume, now);
+                padGain.gain.exponentialRampToValueAtTime(0.0008, now + stepDurationSec * 1.45);
+
+                padOsc.connect(padGain);
+                padGain.connect(audioCtx.destination);
+
+                padOsc.start(now);
+                padOsc.stop(now + stepDurationSec * 1.5);
+
+                step++;
+            };
+
+            playStep();
+            synthInterval = setInterval(playStep, track.tempo);
+
+            progressInterval = setInterval(() => {
+                if (!isPlaying) return;
+                currentSeconds++;
+                if (currentSeconds >= totalDemoSeconds) currentSeconds = 0;
+                document.getElementById('currentTimeLabel').textContent = formatSeconds(currentSeconds);
+                document.getElementById('progressBar').style.width = `${(currentSeconds / totalDemoSeconds) * 100}%`;
+            }, 1000);
+        }
+
+        function stopProceduralSynth() {
+            if (synthInterval) clearInterval(synthInterval);
+            if (progressInterval) clearInterval(progressInterval);
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                startProceduralSynth();
+            } else {
+                stopProceduralSynth();
+            }
+            updatePlayerUI();
+        }
+
+        function selectTrack(index) {
+            currentTrackIndex = index;
+            currentSeconds = 0;
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('currentTimeLabel').textContent = '00:00';
+            isPlaying = true;
+            startProceduralSynth();
+            updatePlayerUI();
+        }
+
+        function nextTrack() {
+            selectTrack((currentTrackIndex + 1) % tracks.length);
+        }
+
+        function prevTrack() {
+            selectTrack((currentTrackIndex - 1 + tracks.length) % tracks.length);
+        }
+
+        function updateVolume(val) {
+            masterVolume = val / 100;
+            document.getElementById('volumeLabel').textContent = `${val}%`;
+        }
+
+        function seekTrack(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            currentSeconds = Math.floor(ratio * totalDemoSeconds);
+            document.getElementById('currentTimeLabel').textContent = formatSeconds(currentSeconds);
+            document.getElementById('progressBar').style.width = `${ratio * 100}%`;
+        }
+
+        /* -----------------------------------------------------------
+           5. MODALES (EXTRAITS & LISTE VIP)
+        ----------------------------------------------------------- */
+        const excerpts = {
+            tome1: {
+                badge: "LIVRE I : L'ÉVEIL DES ANORMAUX — PROLOGUE",
+                title: "Prologue : La Fissure dans le Réel",
+                paragraphs: [
+                    "L'air dans la grange d'Aethel n'était pas seulement froid ; il était lourd, saturé d'une odeur de graisse rance, de limaille de fer et d'humidité glaciale. Dehors, la pluie battait les planches disjointes avec la régularité d'un glas.",
+                    "Penché sur son établi à la lueur vacillante d'une lampe à huile, Arthur ajustait d'un geste précis les minuscules engrenages d'un oiseau mécanique en laiton. À dix-sept ans, ses doigts portaient déjà les cicatrices de ses obsessions.",
+                    "La porte grinça. Ayden entra, massif, trempé jusqu'aux os, traînant avec lui la boue du village. Son regard se posa immédiatement sur le Cube noir posé au centre de la table — le seul héritage laissé par leur père Elias avant de sombrer dans la folie.",
+                    "« On pourrit ici, Art', souffla Ayden d'une voix rauque. Père disait que c'était une clé. » Lorsque le laiton de l'automate heurta les sillons gravés du métal noir, un claquement métallique déchira l'espace. Le sol se déroba, et la réalité se brisa comme du verre sur un gouffre de lumière bleutée."
+                ]
+            },
+            tome2: {
+                badge: "LIVRE II : LE CHEMIN DE L'ÉPÉE — PROLOGUE",
+                title: "Prologue : L'Ombre de l'Académie",
+                paragraphs: [
+                    "Le bureau de Maître Vaelen était une forteresse de silence, où l'épais tapis de laine étouffait le moindre son et où les murs tapissés de grimoires anciens semblaient absorber la lumière.",
+                    "Des fioles de verre emplies de liquides irisés reposaient sur les étagères, reflétant la lueur pâle d'un cristal suspendu au plafond. Vaelen, toujours vêtu de sa robe grise austère, était penché sur une lourde table en chêne recouverte de cartes constellées de symboles arcaniques et de points lumineux.",
+                    "Ses doigts fins traçaient des trajectoires complexes, invisibles à l'œil non initié. Là où les mages voyaient des flux d'éther, Vaelen observait les pulsations d'une architecture en train de se fissurer — et deux signatures aberrantes qui refusaient de disparaître."
+                ]
+            }
+        };
+
+        function openExcerptModal(key) {
+            const data = excerpts[key];
+            document.getElementById('excerptBadge').textContent = data.badge;
+            document.getElementById('excerptTitle').textContent = data.title;
+            document.getElementById('excerptContent').innerHTML = data.paragraphs
+                .map(p => `<p>${p}</p>`)
+                .join('');
+            
+            const modal = document.getElementById('excerptModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExcerptModal() {
+            const modal = document.getElementById('excerptModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openVipModal() {
+            document.getElementById('vipForm').classList.remove('hidden');
+            document.getElementById('vipConfirmation').classList.add('hidden');
+            const modal = document.getElementById('vipModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVipModal() {
+            const modal = document.getElementById('vipModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleVipSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('vipName').value.trim();
+            const email = document.getElementById('vipEmail').value.trim();
+
+            document.getElementById('vipForm').classList.add('hidden');
+            document.getElementById('vipConfirmation').classList.remove('hidden');
+            document.getElementById('vipConfirmText').innerHTML = `
+                Merci <strong class="text-cyberCyan">${name}</strong> ! L'adresse <span class="font-mono text-xs text-white">${email}</span> est désormais enregistrée sur la liste prioritaire de <em>L'Héritage Anormal</em>.
+            `;
+        }
+
+        // Initialisation au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCharacterList();
+            renderCharacterDetail();
+            updatePlayerUI();
+        });
+    </script>
+</body>
+</html>
