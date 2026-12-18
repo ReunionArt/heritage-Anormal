@@ -198,10 +198,81 @@ body {
   background: #00f0ff;
 }
 
+/* Effet 1 : Décompilation organique -> wireframe pilotée par --decompile (0 -> 1) */
+[data-decompile-section] {
+  --decompile: 0;
+}
+
+.decompile-organic {
+  opacity: calc((1 - var(--decompile, 0)) * 0.95);
+}
+
+.decompile-wireframe {
+  opacity: calc(var(--decompile, 0) * 0.92);
+}
+
+/* Effet 2 : Glitch chromatique lors du changement de statut de la jauge Matrice */
+.status-chromatic-glitch {
+  animation: statusChromatic 0.42s steps(2, end);
+}
+
+.matrix-rail-glitch {
+  filter: drop-shadow(2px 0 0 rgba(0, 240, 255, 0.85)) drop-shadow(-2px 0 0 rgba(239, 68, 68, 0.65));
+}
+
+@keyframes statusChromatic {
+  0% {
+    transform: translate3d(-2px, 0, 0);
+    text-shadow: 2px 0 #00f0ff, -2px 0 #ef4444;
+  }
+  35% {
+    transform: translate3d(2px, 0, 0);
+    text-shadow: -2px 0 #8b5cf6, 2px 0 #00f0ff;
+  }
+  70% {
+    transform: translate3d(-1px, 0, 0);
+    text-shadow: 1px 0 #00f0ff, -1px 0 #8b5cf6;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: none;
+  }
+}
+
+/* Effet 3 : Écho fantôme chromatique juste après la compilation Encre & Code */
+.ink-code-echo {
+  animation: inkCodeEcho 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes inkCodeEcho {
+  0% {
+    text-shadow: 4px 0 0 rgba(0, 240, 255, 0.55), -4px 0 0 rgba(139, 92, 246, 0.5);
+  }
+  50% {
+    text-shadow: 2px 0 6px rgba(0, 240, 255, 0.3), -2px 0 6px rgba(139, 92, 246, 0.25);
+  }
+  100% {
+    text-shadow: none;
+  }
+}
+
+/* Effet 4 : Micro-réaction RGB sur les contours lors d'un scroll très rapide */
+.scroll-overload-reactive {
+  transform: translate3d(var(--scroll-shift, 0px), 0, 0);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glitch-text::before,
   .glitch-text::after,
-  .eq-playing .eq-bar {
+  .eq-playing .eq-bar,
+  .status-chromatic-glitch,
+  .ink-code-echo {
     animation: none;
+  }
+
+  .scroll-overload-reactive {
+    transform: none;
   }
 }

@@ -9,19 +9,30 @@ import { AuthorSection } from './components/AuthorSection';
 import { BooksSection } from './components/BooksSection';
 import { CodexSection } from './components/CodexSection';
 import { HeroSection } from './components/HeroSection';
+import { MatrixScrollGauge } from './components/MatrixScrollGauge';
 import { ExcerptModal, VipModal } from './components/Modals';
 import { MultiverseSection } from './components/MultiverseSection';
 import { Navbar } from './components/Navbar';
+import { ScrollOverloadGlitch } from './components/ScrollOverloadGlitch';
 import { ExcerptKey } from './data/universeData';
+import { useArcadiaScroll } from './hooks/useArcadiaScroll';
 
 export default function App() {
   const [matrixMode, setMatrixMode] = useState(false);
   const [activeExcerpt, setActiveExcerpt] = useState<ExcerptKey | null>(null);
   const [vipModalOpen, setVipModalOpen] = useState(false);
+  const scrollState = useArcadiaScroll(matrixMode);
 
   return (
     <div className={`min-h-screen flex flex-col ${matrixMode ? 'matrix-mode' : ''}`}>
       <Navbar onOpenVip={() => setVipModalOpen(true)} />
+      <MatrixScrollGauge
+        progress={scrollState.progress}
+        activeSection={scrollState.activeSection}
+        overload={scrollState.overload}
+        statusGlitching={scrollState.statusGlitching}
+      />
+      <ScrollOverloadGlitch overload={scrollState.overload} />
 
       <main className="flex-1">
         <HeroSection

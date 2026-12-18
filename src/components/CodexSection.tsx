@@ -30,6 +30,8 @@ import {
   SYSTEM_LAWS,
 } from '../data/universeData';
 import { publicAsset } from '../utils/assetUrl';
+import { InkCodeReveal } from './InkCodeReveal';
+import { ScrollDecompileLayer } from './ScrollDecompileLayer';
 
 type CodexTab = 'personnages' | 'lieux' | 'systeme';
 
@@ -117,16 +119,20 @@ export function CodexSection() {
   }, [anatomyFullscreen]);
 
   return (
-    <section id="codex" className="py-20 relative scroll-mt-16">
+    <section id="codex" data-decompile-section className="py-20 relative scroll-mt-16 overflow-hidden">
+      <ScrollDecompileLayer variant="codex" tagLeft="CODEX.DB // ANATOMY" tagRight="BEZIER_ENTITY_SCAN" />
       <div id="univers" className="sr-only" aria-hidden="true" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* En-tête Codex */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-12 scroll-overload-reactive">
           <span className="font-mono text-xs text-glitchPurple uppercase tracking-widest block mb-2">
             // BASE DE DONNÉES ARCADIA
           </span>
           <h2 className="font-epic text-3xl sm:text-4xl font-bold text-white">
-            Le Codex de <span className="text-cyberCyan">l'Anomalie</span>
+            Le Codex de{' '}
+            <span className="text-cyberCyan">
+              <InkCodeReveal text="l'Anomalie" />
+            </span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base mt-3">
             Explorez les dossiers des protagonistes, l'anatomie du bestiaire et des anomalies, les lieux clés de la
@@ -236,7 +242,7 @@ export function CodexSection() {
                 </div>
 
                 <blockquote className="p-4 rounded-xl bg-void/90 border-l-2 border-cyberCyan text-sm text-slate-200 italic mb-5">
-                  {selectedChar.quote}
+                  <InkCodeReveal text={selectedChar.quote} retriggerKey={selectedChar.id} durationMs={650} />
                 </blockquote>
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">{selectedChar.bio}</p>

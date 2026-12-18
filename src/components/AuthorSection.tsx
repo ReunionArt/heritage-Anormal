@@ -1,4 +1,6 @@
 import { Award, Feather, Link2, MailOpen, Send } from 'lucide-react';
+import { InkCodeReveal } from './InkCodeReveal';
+import { ScrollDecompileLayer } from './ScrollDecompileLayer';
 
 interface AuthorSectionProps {
   onOpenVip: () => void;
@@ -6,8 +8,9 @@ interface AuthorSectionProps {
 
 export function AuthorSection({ onOpenVip }: AuthorSectionProps) {
   return (
-    <section id="auteur" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="auteur" data-decompile-section className="py-20 relative overflow-hidden">
+      <ScrollDecompileLayer variant="author" tagLeft="NEXUS.CORE // AUTHOR" tagRight="ROOT_ACCESS_GRANTED" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="matrix-border rounded-3xl bg-slateCard/90 border border-slate-800 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
           <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-forgeAmber/10 rounded-full blur-[100px] pointer-events-none" />
 
@@ -34,8 +37,8 @@ export function AuthorSection({ onOpenVip }: AuthorSectionProps) {
               <span className="font-mono text-xs text-cyberCyan uppercase tracking-widest block mb-2">
                 // ARCHITECTE DE L'UNIVERS
               </span>
-              <h2 className="font-epic text-3xl sm:text-4xl font-bold text-white mb-4">
-                Quinn G.
+              <h2 className="font-epic text-3xl sm:text-4xl font-bold text-white mb-4 scroll-overload-reactive">
+                <InkCodeReveal text="Quinn G." durationMs={600} />
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">

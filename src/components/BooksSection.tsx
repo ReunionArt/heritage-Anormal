@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Bell, BookOpen, CheckCircle2, Compass, GitBranch, Maximize2, PenTool, X } from 'lucide-react';
 import { BOOKS_DATA, BookItem, BookStatus, ExcerptKey } from '../data/universeData';
 import { publicAsset } from '../utils/assetUrl';
+import { InkCodeReveal } from './InkCodeReveal';
+import { ScrollDecompileLayer } from './ScrollDecompileLayer';
 
 const BOOK_COVER_IMAGES: Partial<Record<string, string>> = {
   'livre-1': publicAsset('assets/aistudio/L_e_veil_des_anormaux_Quinn_G_6c2b2626.png'),
@@ -231,16 +233,24 @@ export function BooksSection({ onOpenExcerpt, onOpenVip }: BooksSectionProps) {
   };
 
   return (
-    <section id="romans" className="py-20 bg-slateDark/60 border-y border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="romans"
+      data-decompile-section
+      className="py-20 bg-slateDark/60 border-y border-slate-800/80 relative overflow-hidden"
+    >
+      <ScrollDecompileLayer variant="books" tagLeft="TOME.ARCHIVE // 01-04" tagRight="INK_TO_VECTOR" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* En-tête de section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
+          <div className="scroll-overload-reactive">
             <span className="font-mono text-xs text-cyberCyan uppercase tracking-widest block mb-2">
               // ARCHIVES LITTÉRAIRES
             </span>
             <h2 className="font-epic text-3xl sm:text-4xl font-bold text-white">
-              La Saga <span className="text-forgeGold">L'Héritage Anormal</span>
+              La Saga{' '}
+              <span className="text-forgeGold">
+                <InkCodeReveal text="L'Héritage Anormal" />
+              </span>
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
               Une épopée en quatre actes où la Dark Fantasy brutale se fissure pour laisser apparaître les rouages d'une

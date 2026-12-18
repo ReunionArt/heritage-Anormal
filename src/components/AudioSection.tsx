@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { OST_TRACKS, OstCategory, OstTrack } from '../data/universeData';
 import { loadAllTrackAudios, saveTrackAudio } from '../utils/audioStorage';
+import { InkCodeReveal } from './InkCodeReveal';
+import { ScrollDecompileLayer } from './ScrollDecompileLayer';
 
 const OST_FILTERS: { id: OstCategory; label: string }[] = [
   { id: 'all', label: `Toutes les pistes (${OST_TRACKS.length})` },
@@ -439,7 +441,12 @@ export function AudioSection() {
   );
 
   return (
-    <section id="musique" className="py-20 bg-slateDark/70 border-y border-slate-800/80 relative overflow-hidden">
+    <section
+      id="musique"
+      data-decompile-section
+      className="py-20 bg-slateDark/70 border-y border-slate-800/80 relative overflow-x-clip"
+    >
+      <ScrollDecompileLayer variant="audio" tagLeft="AUDIO.FREQ // CLASS_1" tagRight="SIGNAL_DECODE" />
       {/* Élément audio HTML5 caché pour lire vos véritables morceaux */}
       <audio
         ref={audioElementRef}
@@ -469,14 +476,17 @@ export function AudioSection() {
         className="hidden"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-          <div>
+          <div className="scroll-overload-reactive">
             <span className="font-mono text-xs text-cyberCyan uppercase tracking-widest block mb-2">
               // EXPÉRIENCE SONORE TRANSMÉDIA
             </span>
             <h2 className="font-epic text-3xl sm:text-4xl font-bold text-white">
-              Archives Musicales <span className="text-glitchPurple">L'Héritage Anormal</span>
+              Archives Musicales{' '}
+              <span className="text-glitchPurple">
+                <InkCodeReveal text="L'Héritage Anormal" />
+              </span>
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
               Chaque piste reflète une facette de l'univers : points de vue d'Ayden et d'Arthur, rébellion contre la
@@ -675,7 +685,9 @@ export function AudioSection() {
                   <Quote className="w-3 h-3" aria-hidden="true" />
                   <span>Paroles Clés & Contexte Narratif</span>
                 </span>
-                <p className="text-xs sm:text-sm text-slate-200 italic leading-relaxed">{currentTrack.lyrics}</p>
+                <p className="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                  <InkCodeReveal text={currentTrack.lyrics} retriggerKey={currentTrack.id} durationMs={700} />
+                </p>
                 <p className="text-xs text-slate-400 leading-relaxed pt-2 border-t border-slate-800/80">
                   {currentTrack.context}
                 </p>

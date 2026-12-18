@@ -1,5 +1,7 @@
 import { Bell, BookOpen, Cpu, Eye, Trophy } from 'lucide-react';
 import { ExcerptKey } from '../data/universeData';
+import { InkCodeReveal } from './InkCodeReveal';
+import { ScrollDecompileLayer } from './ScrollDecompileLayer';
 
 interface HeroSectionProps {
   matrixMode: boolean;
@@ -15,7 +17,12 @@ export function HeroSection({
   onOpenVip,
 }: HeroSectionProps) {
   return (
-    <section id="accueil" className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden scanlines">
+    <section
+      id="accueil"
+      data-decompile-section
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden scanlines"
+    >
+      <ScrollDecompileLayer variant="hero" tagLeft="ARC.SURFACE // AETHEL" tagRight="MESH_DECOMPILE:01" />
       {/* Halos d'ambiance arrière-plan */}
       <div className="absolute top-20 left-1/4 w-72 h-72 bg-glitchPurple/15 rounded-full blur-[110px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-cyberCyan/10 rounded-full blur-[120px] pointer-events-none" />
@@ -45,7 +52,11 @@ export function HeroSection({
 
             {/* Sous-titre accroche */}
             <p className="text-lg sm:text-xl md:text-2xl text-slate-300 font-light leading-relaxed mb-4 max-w-2xl mx-auto lg:mx-0">
-              « Et si la magie n'était qu'un bug, et la nature une prison virtuelle à l'agonie ? »
+              <InkCodeReveal
+                text="« Et si la magie n'était qu'un bug, et la nature une prison virtuelle à l'agonie ? »"
+                immediate
+                durationMs={900}
+              />
             </p>
 
             {/* Annotation cachée qui apparaît en Mode Code Source */}

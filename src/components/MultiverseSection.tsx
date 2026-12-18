@@ -18,6 +18,8 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { publicAsset } from '../utils/assetUrl';
+import { InkCodeReveal } from './InkCodeReveal';
+import { ScrollDecompileLayer } from './ScrollDecompileLayer';
 
 type MultiverseFilter = 'all' | 'bd' | 'mmorpg';
 
@@ -266,16 +268,24 @@ export function MultiverseSection() {
   const progressPercent = ((visiblePageIndices[visiblePageIndices.length - 1] + 1) / totalPages) * 100;
 
   return (
-    <section id="multivers" className="py-20 bg-void border-b border-slate-800/80 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="multivers"
+      data-decompile-section
+      className="py-20 bg-void border-b border-slate-800/80 relative overflow-hidden"
+    >
+      <ScrollDecompileLayer variant="multiverse" tagLeft="MULTIVERS // RIFT_04" tagRight="VECTOR_PROJECTION" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* En-tête éditorial de la section Multivers */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl scroll-overload-reactive">
             <p className="font-mono text-xs text-cyberCyan tracking-widest uppercase mb-2">
               Multivers · Formats Graphiques &amp; Adaptations
             </p>
             <h2 className="font-epic text-3xl sm:text-4xl font-bold text-white text-balance">
-              Explorer le <span className="text-cyberCyan">Multivers</span>
+              Explorer le{' '}
+              <span className="text-cyberCyan">
+                <InkCodeReveal text="Multivers" />
+              </span>
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
               Au-delà des romans et de la bande originale, l'univers de{' '}
